@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tư tưởng Hồ Chí Minh về Văn hóa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary-red: #da291c;
+        --dark-red: #b91c1c;
+        --light-red: #ef4444;
+        --accent-gold: #fbbf24;
+        --text-dark: #1f2937;
+        --text-gray: #4b5563;
+        --text-light: #6b7280;
+        --bg-light: #f9fafb;
+        --bg-white: #ffffff;
+        --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.7;
+        color: var(--text-dark);
+        overflow-x: hidden;
+        background: var(--bg-light);
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .hero {
+        background: url("https://bcp.cdnchinhphu.vn/334894974524682240/2022/5/19/hcm1-16529275928651573705413-0-0-375-600-crop-16529276019091318892288.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 1;
+      }
+
+      .hero::after {
+        content: "★";
+        position: absolute;
+        top: 10%;
+        left: 15%;
+        font-size: 2em;
+        color: rgba(251, 191, 36, 0.2);
+        animation: twinkle 3s ease-in-out infinite;
+      }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.2; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.1); }
+      }
+
+      /* Navigation Header */
+      .nav-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+        transition: all 0.3s ease;
+        transform: translateY(-100%);
+      }
+
+      .nav-header.visible {
+        transform: translateY(0);
+      }
+
+      .nav-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 70px;
+      }
+
+      .nav-logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4em;
+        font-weight: 700;
+        color: var(--primary-red);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: color 0.3s ease;
+      }
+
+      .nav-logo:hover {
+        color: var(--dark-red);
+      }
+
+      .nav-logo::before {
+        content: "★";
+        font-size: 1.2em;
+        color: var(--accent-gold);
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-menu li a {
+        display: block;
+        padding: 10px 18px;
+        color: var(--text-dark);
+        text-decoration: none;
+        font-size: 0.95em;
+        font-weight: 500;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-menu li a:hover {
+        background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 100%);
+        color: var(--primary-red);
+      }
+
+      .nav-menu li a.active {
+        background: var(--primary-red);
+        color: white;
+      }
+
+      .nav-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+      }
+
+      .nav-toggle span {
+        width: 25px;
+        height: 3px;
+        background: var(--primary-red);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+
+      .nav-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+      }
+
+      .nav-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+      @media (max-width: 768px) {
+        .nav-toggle {
+          display: flex;
+        }
+
+        .nav-menu {
+          position: absolute;
+          top: 70px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          background: white;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+          gap: 0;
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+        }
+
+        .nav-menu.active {
+          max-height: 500px;
+        }
+
+        .nav-menu li a {
+          padding: 16px 24px;
+          border-radius: 0;
+          border-bottom: 1px solid rgba(218, 41, 28, 0.1);
+        }
+      }
+
+      .hero-content {
+        text-align: center;
+        color: white;
+        z-index: 2;
+        padding: 40px 20px;
+        max-width: 900px;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 800;
+        margin-bottom: 24px;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        animation: fadeInUp 1s ease-out 0.2s both;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+
+      .hero p {
+        font-size: clamp(1.1rem, 2vw, 1.35rem);
+        margin-bottom: 40px;
+        animation: fadeInUp 1s ease-out 0.4s both;
+        font-weight: 300;
+        letter-spacing: 0.01em;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        opacity: 0.95;
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        40% {
+          transform: translateX(-50%) translateY(-10px);
+        }
+        60% {
+          transform: translateX(-50%) translateY(-5px);
+        }
+      }
+
+      .scroll-indicator span {
+        display: block;
+        width: 30px;
+        height: 50px;
+        border: 2px solid white;
+        border-radius: 25px;
+        position: relative;
+      }
+
+      .scroll-indicator span::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        background: white;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        animation: scrollDown 2s infinite;
+      }
+
+      @keyframes scrollDown {
+        0% {
+          top: 10px;
+          opacity: 1;
+        }
+        100% {
+          top: 30px;
+          opacity: 0;
+        }
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 100px 24px;
+      }
+
+      .section {
+        margin-bottom: 120px;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--primary-red);
+        margin-bottom: 56px;
+        text-align: center;
+        position: relative;
+        padding-bottom: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary-red), var(--accent-gold));
+        border-radius: 3px;
+      }
+
+      .section-title::before {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 5px;
+        background: var(--accent-gold);
+        border-radius: 3px;
+      }
+
+      .approaches-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
+        margin-top: 48px;
+      }
+
+      .approach-card {
+        background: var(--bg-white);
+        padding: 36px 30px;
+        border-radius: 16px;
+        box-shadow: var(--shadow-md);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border-top: 3px solid var(--primary-red);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .approach-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--primary-red), var(--accent-gold));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .approach-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .approach-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .approach-number {
+        font-size: 3.5em;
+        font-weight: 800;
+        color: var(--primary-red);
+        opacity: 0.12;
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+
+      /* Relationship layout - Single column vertical stacked design */
+      .relationship-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 48px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .relationship-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: var(--bg-white);
+        padding: 40px 36px;
+        border-radius: 20px;
+        box-shadow: var(--shadow-md);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border-top: 4px solid var(--primary-red);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .relationship-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-red), var(--accent-gold));
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .relationship-item:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .relationship-item:hover::before {
+        transform: scaleX(1);
+      }
+
+      .relationship-badge {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.5em;
+        flex-shrink: 0;
+        box-shadow: 0 10px 25px rgba(218, 41, 28, 0.3);
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .relationship-badge::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        border: 3px solid rgba(218, 41, 28, 0.12);
+      }
+
+      .relationship-body h4 {
+        color: var(--primary-red);
+        font-size: 1.35em;
+        margin-bottom: 12px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .relationship-body p {
+        color: var(--text-gray);
+        line-height: 1.75;
+        margin: 0;
+        font-size: 1em;
+        max-width: 680px;
+      }
+
+      /* Principles section - Nguyên tắc xây dựng văn hóa */
+      .principles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 32px;
+        margin-top: 48px;
+      }
+
+      .principle-card {
+        background: var(--bg-white);
+        padding: 40px 36px;
+        border-radius: 20px;
+        box-shadow: var(--shadow-md);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border-top: 4px solid var(--primary-red);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .principle-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-red), var(--accent-gold));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .principle-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .principle-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .principle-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .principle-number {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.3em;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px rgba(218, 41, 28, 0.25);
+      }
+
+      .principle-header h3 {
+        color: var(--primary-red);
+        font-size: 1.45em;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+
+      .principle-description {
+        color: var(--text-gray);
+        line-height: 1.75;
+        margin-bottom: 20px;
+        font-size: 1.02em;
+      }
+
+      .principle-quote {
+        background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 100%);
+        padding: 20px 24px;
+        border-left: 4px solid var(--accent-gold);
+        border-radius: 12px;
+        margin-bottom: 16px;
+        position: relative;
+      }
+
+      .principle-quote::before {
+        content: '"';
+        position: absolute;
+        top: -8px;
+        left: 12px;
+        font-size: 48px;
+        color: rgba(218, 41, 28, 0.15);
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .principle-quote p {
+        margin: 0;
+        color: var(--text-dark);
+        font-style: italic;
+        line-height: 1.7;
+        font-size: 0.98em;
+        position: relative;
+        z-index: 1;
+      }
+
+      .principle-details {
+        color: var(--text-gray);
+        line-height: 1.75;
+        font-size: 0.98em;
+      }
+
+      .principle-details ul {
+        list-style: none;
+        padding-left: 0;
+        margin: 12px 0 0 0;
+      }
+
+      .principle-details li {
+        padding: 8px 0 8px 28px;
+        position: relative;
+        color: var(--text-gray);
+      }
+
+      .principle-details li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--primary-red);
+        font-weight: 700;
+        font-size: 1.1em;
+      }
+
+      .approach-content {
+        margin-top: 18px;
+        font-size: 1.05em;
+        color: var(--text-gray);
+        line-height: 1.7;
+      }
+
+      .definition-box {
+        background: linear-gradient(135deg, #fff5f5 0%, #fef2f2 100%);
+        padding: 56px 48px;
+        border-radius: 20px;
+        border-left: 6px solid var(--primary-red);
+        margin: 56px 0;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .definition-box::before {
+        content: '"';
+        position: absolute;
+        top: -30px;
+        left: 24px;
+        font-size: 160px;
+        color: rgba(218, 41, 28, 0.06);
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .definition-box h3 {
+        color: var(--primary-red);
+        font-family: 'Playfair Display', serif;
+        font-size: 1.95em;
+        margin-bottom: 24px;
+        font-weight: 700;
+        position: relative;
+        z-index: 1;
+      }
+
+      .definition-box p {
+        font-size: 1.12em;
+        line-height: 1.85;
+        color: var(--text-dark);
+        position: relative;
+        z-index: 1;
+        font-weight: 400;
+      }
+
+      .relationship-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .relationship-item {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-left: 4px solid #ff6b6b;
+      }
+
+      .relationship-item:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-xl);
+        border-color: rgba(218, 41, 28, 0.2);
+      }
+
+      .role-section {
+        background: linear-gradient(135deg, #fef2f2 0%, #fff5f5 100%);
+        padding: 72px 48px;
+        border-radius: 24px;
+        margin: 56px 0;
+        border: 1px solid rgba(218, 41, 28, 0.1);
+      }
+
+      .role-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 32px;
+        margin-top: 40px;
+      }
+
+      .role-card {
+        background: var(--bg-white);
+        padding: 36px 32px;
+        border-radius: 16px;
+        box-shadow: var(--shadow-md);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border: 1px solid rgba(218, 41, 28, 0.08);
+      }
+
+      .role-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+        border-color: rgba(218, 41, 28, 0.15);
+      }
+
+      .role-card h4 {
+        color: var(--primary-red);
+        font-size: 1.5em;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .role-card h4::before {
+        content: "★";
+        margin-right: 12px;
+        color: var(--accent-gold);
+        font-size: 0.85em;
+      }
+
+      .role-card ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .role-card li {
+        padding: 12px 0;
+        padding-left: 28px;
+        position: relative;
+        color: var(--text-gray);
+        line-height: 1.7;
+        font-size: 0.98em;
+      }
+
+      .role-card li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--primary-red);
+        font-weight: 700;
+      }
+
+      /* Timeline: centered vertical line with date badges and alternating cards */
+      .timeline {
+        position: relative;
+        padding: 48px 0;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 100%;
+        background: linear-gradient(180deg, var(--primary-red), var(--accent-gold));
+        border-radius: 2px;
+      }
+
+      .timeline-item {
+        display: flex;
+        align-items: stretch;
+        margin-bottom: 56px;
+        position: relative;
+      }
+
+      .timeline-date {
+        width: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .timeline-date span {
+        background: var(--bg-white);
+        color: var(--primary-red);
+        padding: 10px 16px;
+        border-radius: 24px;
+        font-weight: 700;
+        box-shadow: var(--shadow-md);
+        border: 2px solid rgba(218, 41, 28, 0.15);
+        font-size: 0.95em;
+        letter-spacing: -0.01em;
+      }
+
+      .timeline-content {
+        width: calc(50% - 90px);
+        padding: 28px 32px;
+        background: var(--bg-white);
+        border-radius: 16px;
+        box-shadow: var(--shadow-md);
+        position: relative;
+        border: 1px solid rgba(218, 41, 28, 0.08);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .timeline-content:hover {
+        box-shadow: var(--shadow-xl);
+        transform: scale(1.02);
+      }
+
+      /* Position left/right by alternating items */
+      .timeline-item:nth-child(odd) {
+        justify-content: flex-end;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content {
+        margin-right: 20px;
+        text-align: left;
+      }
+
+      .timeline-item:nth-child(even) {
+        justify-content: flex-start;
+      }
+
+      .timeline-item:nth-child(even) .timeline-content {
+      
+        text-align: left;
+      }
+
+      /* Dot on the centerline for each event */
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 36px;
+        width: 20px;
+        height: 20px;
+        background: var(--bg-white);
+        border-radius: 50%;
+        border: 4px solid var(--primary-red);
+        box-shadow: 0 0 0 8px rgba(218, 41, 28, 0.08);
+        z-index: 2;
+      }
+
+      .timeline-content h4 {
+        color: var(--primary-red);
+        font-size: 1.35em;
+        margin-bottom: 12px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .timeline-content p {
+        color: var(--text-gray);
+        line-height: 1.75;
+        margin: 0;
+        font-size: 0.98em;
+      }
+
+      .highlight-box {
+        background: 
+          linear-gradient(135deg, rgba(208, 114, 90, 0.92) 0%, rgba(216, 210, 210, 0.9) 100%),
+          url('https://thinhvuongvietnam.com/Content/UploadFiles/EditorFiles/images/2022/Quy3/thinhvuongvietnamcom122092022110408.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        color: white;
+        padding: 64px 56px;
+        border-radius: 24px;
+        text-align: center;
+        margin: 80px 0;
+        box-shadow: var(--shadow-xl);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .highlight-box::before {
+        content: "★";
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        font-size: 6em;
+        color: rgba(251, 191, 36, 0.15);
+        animation: twinkle 3s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      .highlight-box::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.15);
+        z-index: 0;
+      }
+
+      .highlight-box h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2em;
+        margin-bottom: 24px;
+        font-weight: 700;
+        position: relative;
+        z-index: 1;
+      }
+
+      .highlight-box p {
+        font-size: 1.15em;
+        line-height: 1.85;
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+        font-weight: 300;
+      }
+
+      footer {
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        color: rgba(255, 255, 255, 0.85);
+        text-align: center;
+        padding: 48px 24px;
+        margin-top: 100px;
+        border-top: 3px solid var(--primary-red);
+      }
+
+      footer p {
+        font-size: 0.95em;
+        letter-spacing: 0.02em;
+      }
+
+      /* Responsive: stack items and show date above content */
+      @media (max-width: 768px) {
+        .container {
+          padding: 60px 20px;
+        }
+
+        .section {
+          margin-bottom: 80px;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .hero p {
+          font-size: 1.05rem;
+        }
+
+        .section-title {
+          font-size: 1.95rem;
+          margin-bottom: 40px;
+        }
+
+        .timeline::before {
+          left: 20px;
+          transform: none;
+        }
+
+        .timeline-item {
+          flex-direction: column;
+          align-items: flex-start;
+          padding-left: 44px;
+          margin-bottom: 40px;
+        }
+
+        .timeline-date {
+          width: auto;
+          margin-bottom: 12px;
+        }
+
+        .timeline-item::after {
+          left: 20px;
+          transform: none;
+          top: 20px;
+        }
+
+        .timeline-content {
+          width: 100%;
+          margin: 0 0 20px 0 !important;
+        }
+
+        .approaches-grid,
+        .relationship-grid,
+        .role-cards,
+        .principles-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .definition-box {
+          padding: 36px 28px;
+        }
+
+        .role-section {
+          padding: 48px 28px;
+        }
+
+        .highlight-box {
+          padding: 48px 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>      
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <nav class="nav-header" id="navHeader">
+      <div class="nav-container">
+        <a href="#" class="nav-logo" onclick="scrollToTop(event)">Tư tưởng HCM</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#dinh-nghia" onclick="smoothScroll(event, 'dinh-nghia')">Định nghĩa</a></li>
+          <li><a href="#nguyen-tac" onclick="smoothScroll(event, 'nguyen-tac')">Nguyên tắc</a></li>
+          <li><a href="#tiep-can" onclick="smoothScroll(event, 'tiep-can')">Cách tiếp cận</a></li>
+          <li><a href="#quan-he" onclick="smoothScroll(event, 'quan-he')">Quan hệ</a></li>
+          <li><a href="#vai-tro" onclick="smoothScroll(event, 'vai-tro')">Vai trò</a></li>
+          <li><a href="#phuc-vu" onclick="smoothScroll(event, 'phuc-vu')">Phục vụ nhân dân</a></li>
+          <li><a href="#timeline" onclick="smoothScroll(event, 'timeline')">Xây dựng Văn hoá</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Tư tưởng Hồ Chí Minh về Văn hóa</h1>
+        <p>
+          Khám phá những quan điểm sâu sắc về văn hóa của vị lãnh tụ kính yêu
+        </p>
+      </div>
+      <div class="scroll-indicator">
+        <span></span>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section" id="dinh-nghia">
+        <div class="definition-box">
+          <h3>Định nghĩa của Chủ tịch Hồ Chí Minh về Văn hóa</h3>
+          <p>
+            Vì lẽ sinh tồn cũng như mục đích của cuộc sống, loài người mới sáng
+            tạo và phát minh ra ngôn ngữ, chữ viết, đạo đức, pháp luật, khoa
+            học, tôn giáo, văn học, nghệ thuật, những công cụ cho sinh hoạt hàng
+            ngày về mặc, ăn, ở và các phương thức sử dụng. Toàn bộ những sáng
+            tạo và phát minh đó tức là văn hoá. Văn hoá là sự tổng hợp của mọi
+            phương thức sinh hoạt cùng với biểu hiện của nó mà loài người đã sản
+            sinh ra nhằm thích ứng những nhu cầu đời sống và đòi hỏi của sự sinh
+            tồn.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="nguyen-tac">
+        <h2 class="section-title">Nguyên tắc xây dựng văn hóa theo Hồ Chí Minh</h2>
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-header">
+              <div class="principle-number">1</div>
+              <h3>Tính dân tộc</h3>
+            </div>
+            <p class="principle-description">
+              Văn hóa phải bám rễ từ truyền thống dân tộc, phát huy lòng yêu nước, 
+              tinh thần đoàn kết, nhân nghĩa, trọng nghĩa tình.
+            </p>
+            <div class="principle-quote">
+              <p>
+                "Văn hóa phải soi đường cho quốc dân đi" 
+                <br><em style="font-size: 0.9em; opacity: 0.8;">(Hồ Chí Minh, Toàn tập, Tập 3, NXB CTQG Sự thật, 2011, tr. 431)</em>
+              </p>
+            </div>
+            <div class="principle-details">
+              <p>
+                Ngôn ngữ, phong tục, tập quán, tín ngưỡng, nghệ thuật dân gian… 
+                là nền tảng tạo nên cốt cách văn hóa Việt Nam.
+              </p>
+            </div>
+          </div>
+
+          <div class="principle-card">
+            <div class="principle-header">
+              <div class="principle-number">2</div>
+              <h3>Tính khoa học</h3>
+            </div>
+            <p class="principle-description">
+              Văn hóa phải phù hợp quy luật phát triển của xã hội, dựa trên cơ sở 
+              khoa học, chống lại hủ tục, mê tín lạc hậu.
+            </p>
+            <div class="principle-quote">
+              <p>
+                "Phải làm thế nào cho văn hóa gắn liền với sự nghiệp kháng chiến kiến quốc, 
+                văn hóa phải phục vụ nhân dân"
+                <br><em style="font-size: 0.9em; opacity: 0.8;">(Hồ Chí Minh, Toàn tập, Tập 3, 2011, tr. 432)</em>
+              </p>
+            </div>
+            <div class="principle-details">
+              <p>
+                Tiếp thu tinh hoa văn hóa nhân loại, chọn lọc cái tiến bộ để làm giàu thêm văn hóa dân tộc.
+              </p>
+            </div>
+          </div>
+
+          <div class="principle-card">
+            <div class="principle-header">
+              <div class="principle-number">3</div>
+              <h3>Tính đại chúng</h3>
+            </div>
+            <p class="principle-description">
+              Văn hóa thuộc về mọi tầng lớp nhân dân, không dành riêng cho một giai cấp nào.
+            </p>
+            <div class="principle-quote">
+              <p>
+                "Văn hóa phải phục vụ nhân dân, làm cho dân ta ngày càng có đời sống vui tươi, 
+                lành mạnh, tiến bộ"
+                <br><em style="font-size: 0.9em; opacity: 0.8;">(Hồ Chí Minh, Toàn tập, Tập 5, NXB CTQG Sự thật, 2011, tr. 269)</em>
+              </p>
+            </div>
+            <div class="principle-details">
+              <p>
+                Nhân dân vừa là chủ thể sáng tạo, vừa là người thụ hưởng văn hóa.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tiep-can">
+        <h2 class="section-title">Bốn Cách Tiếp Cận Chủ Yếu về Văn Hóa</h2>
+        <div class="approaches-grid">
+          <div class="approach-card">
+            <div class="approach-number">❶</div>
+            <div class="approach-content">
+              Tiếp cận theo nghĩa rộng, tổng hợp mọi phương thức sinh hoạt của
+              con người
+            </div>
+          </div>
+          <div class="approach-card">
+            <div class="approach-number">❷</div>
+            <div class="approach-content">
+              Theo nghĩa hẹp là đời sống tinh thần của xã hội, thuộc kiến trúc
+              thượng tầng
+            </div>
+          </div>
+          <div class="approach-card">
+            <div class="approach-number">❸</div>
+            <div class="approach-content">
+              Tiếp cận theo nghĩa hẹp hơn là bàn đến các trường học, số người đi
+              học, xóa nạn mù chữ, biết đọc, biết viết
+            </div>
+          </div>
+          <div class="approach-card">
+            <div class="approach-number">❹</div>
+            <div class="approach-content">
+              Tiếp cận theo phương thức sử dụng công cụ sinh hoạt
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quan-he">
+        <h2 class="section-title">
+          Quan Hệ Giữa Văn Hóa Với Các Lĩnh Vực Khác
+        </h2>
+        <div class="relationship-grid">
+          <div class="relationship-item">
+            <div class="relationship-badge">1</div>
+            <div class="relationship-body">
+              <h4>Văn hóa với Chính trị</h4>
+              <p>
+                Chính trị, xã hội có được giải phóng thì văn hóa mới được giải
+                phóng. Chính trị giải phóng mở đường cho văn hóa phát triển.
+              </p>
+            </div>
+          </div>
+
+          <div class="relationship-item">
+            <div class="relationship-badge">2</div>
+            <div class="relationship-body">
+              <h4>Văn hóa với Kinh tế</h4>
+              <p>
+                Phải chú trọng xây dựng kinh tế, xây dựng cơ sở hạ tầng để có
+                điều kiện xây dựng và phát triển văn hóa.
+              </p>
+            </div>
+          </div>
+
+          <div class="relationship-item">
+            <div class="relationship-badge">3</div>
+            <div class="relationship-body">
+              <h4>Văn hóa với Xã hội</h4>
+              <p>
+                Giải phóng chính trị đồng nghĩa với giải phóng xã hội. Từ đó văn
+                hóa mới có điều kiện phát triển.
+              </p>
+            </div>
+          </div>
+
+          <div class="relationship-item">
+            <div class="relationship-badge">4</div>
+            <div class="relationship-body">
+              <h4>Giữ gìn Bản sắc Dân tộc</h4>
+              <p>
+                Bản sắc văn hóa dân tộc chứa đựng giá trị lớn và có ý nghĩa quan
+                trọng trong việc xây dựng, bảo vệ Tổ quốc. Về nội dung, đó là
+                lòng yêu nước thương nòi; tinh thần độc lập, tự cường, tự tôn
+                dân tộc. Về hình thức, cốt cách văn hóa dân tộc biểu hiện ở ngôn
+                ngữ, phong tục tập quán, lễ hội, truyền thống.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="vai-tro">
+        <h2 class="section-title">Vai Trò Của Văn Hóa</h2>
+        <div class="role-section">
+          <div class="role-cards">
+            <div class="role-card">
+              <h4>Văn hóa là Mục tiêu</h4>
+              <ul>
+                <li>
+                  Mục tiêu của cách mạng Việt Nam là độc lập dân tộc và chủ
+                  nghĩa xã hội
+                </li>
+                <li>Độc lập dân tộc gắn liền với chủ nghĩa xã hội</li>
+                <li>
+                  Cùng với chính trị, kinh tế, văn hóa nằm trong mục tiêu chung
+                  của toàn bộ tiến trình cách mạng
+                </li>
+              </ul>
+            </div>
+            <div class="role-card">
+              <h4>Văn hóa là Động lực</h4>
+              <ul>
+                <li>Văn hóa chính trị</li>
+                <li>Văn hóa đạo đức</li>
+                <li>Văn hóa văn nghệ</li>
+                <li>Văn hóa pháp luật</li>
+                <li>Văn hóa giáo dục</li>
+                <li>Văn hóa là động lực thúc đẩy cách mạng phát triển</li>
+              </ul>
+            </div>
+            <div class="role-card">
+              <h4>Văn hóa là Mặt trận</h4>
+              <ul>
+                <li>Một lĩnh vực hoạt động có tính độc lập</li>
+                <li>Có mối quan hệ mật thiết với các lĩnh vực khác</li>
+                <li>
+                  Phản ánh tính chất cam go, quyết liệt của hoạt động văn hóa
+                </li>
+                <li>
+                  Cuộc đấu tranh cách mạng trên lĩnh vực văn hóa - tư tưởng
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="highlight-box" id="phuc-vu">
+        <h3>Văn hóa Phục vụ Quần chúng Nhân dân</h3>
+        <p>
+          Tư tưởng Hồ Chí Minh phản ánh khát vọng hạnh phúc của nhân dân. Tư
+          tưởng, văn hóa của Người cũng vì nhân dân, phục vụ nhân dân. Theo
+          Người, mọi hoạt động văn hóa phải trở về với cuộc sống thực tại của
+          quần chúng, phản ánh được tư tưởng và khát vọng của quần chúng.
+        </p>
+      </div>
+
+      <section class="section" id="timeline">
+        <h2 class="section-title">Xây Dựng Nền Văn Hóa Mới</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date"><span>Trước 1945</span></div>
+            <div class="timeline-content">
+              <h4>Trước Cách mạng Tháng Tám 1945</h4>
+              <p>
+                Xây dựng nền văn hóa dân tộc với năm nội dung cơ bản, hướng tới
+                giải phóng dân tộc.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date"><span>1945–1954</span></div>
+            <div class="timeline-content">
+              <h4>Trong kháng chiến chống thực dân Pháp</h4>
+              <p>
+                Một nền văn hóa có tính chất dân tộc, khoa học, đại chúng phục
+                vụ sự nghiệp kháng chiến, cổ vũ tinh thần đoàn kết và kháng
+                chiến.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date"><span>1954–1975</span></div>
+            <div class="timeline-content">
+              <h4>Thời kỳ xây dựng chủ nghĩa xã hội</h4>
+              <p>
+                Xây dựng nền văn hóa có nội dung xã hội chủ nghĩa, phát triển
+                giáo dục, văn nghệ, và nâng cao trình độ dân trí.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date"><span>Sau 1975</span></div>
+            <div class="timeline-content">
+              <h4>Nền văn hóa mới Việt Nam</h4>
+              <p>
+                Hướng tới một nền văn hóa toàn diện, giữ gìn bản sắc dân tộc,
+                đồng thời kết hợp với tiến bộ khoa học và nhân văn.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>
+        &copy; 2025 - Tư tưởng Hồ Chí Minh về Văn hóa. Tài liệu học tập và
+        nghiên cứu.
+      </p>
+    </footer>
+
+    <script>
+      // Navigation functionality
+      const navHeader = document.getElementById('navHeader');
+      const navToggle = document.getElementById('navToggle');
+      const navMenu = document.getElementById('navMenu');
+      let lastScroll = 0;
+
+      // Show/hide navigation on scroll
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 300) {
+          navHeader.classList.add('visible');
+        } else {
+          navHeader.classList.remove('visible');
+        }
+        
+        lastScroll = currentScroll;
+      });
+
+      // Mobile menu toggle
+      navToggle.addEventListener('click', () => {
+        navToggle.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+
+      // Smooth scroll function
+      function smoothScroll(event, targetId) {
+        event.preventDefault();
+        const target = document.getElementById(targetId);
+        if (target) {
+          const navHeight = 70;
+          const targetPosition = target.offsetTop - navHeight - 20;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+          
+          // Close mobile menu after click
+          navMenu.classList.remove('active');
+          navToggle.classList.remove('active');
+          
+          // Update active link
+          document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.classList.remove('active');
+          });
+          event.target.classList.add('active');
+        }
+      }
+
+      // Scroll to top function
+      function scrollToTop(event) {
+        event.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
+
+      // Highlight active section in navigation
+      const sections = document.querySelectorAll('section[id], div[id]');
+      const navLinks = document.querySelectorAll('.nav-menu a');
+
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (pageYOffset >= sectionTop - 150) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+          }
+        });
+      });
+
+      // Smooth scroll
+      document
+        .querySelector(".scroll-indicator")
+        .addEventListener("click", function () {
+          window.scrollTo({
+            top: window.innerHeight,
+            behavior: "smooth",
+          });
+        });
+
+      // Intersection Observer for fade-in animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".section").forEach((section) => {
+        observer.observe(section);
+      });
+
+      // Add stagger animation to cards
+      const cards = document.querySelectorAll(
+        ".approach-card, .relationship-item, .role-card"
+      );
+      cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+      });
+
+      // Parallax effect for hero
+      window.addEventListener("scroll", function () {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector(".hero-content");
+        if (hero) {
+          hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+          hero.style.opacity = 1 - scrolled / 600;
+        }
+      });
+    </script>
+  </body>
+</html>
